@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ระบบยืมอุปกรณ์กีฬา</title>
+<title>HugHeart | พื้นที่รับฟังและส่งต่อกำลังใจ</title>
 
 <style>
 * {
@@ -15,146 +15,182 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #fdf2f8;
+    color: #334155;
 }
 
 .container {
     max-width: 1100px;
-    width: 100%;
     margin: auto;
-    padding: 22px;
+}
+
+.header {
     background: white;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-h1 {
-    text-align: center;
-    color: #2563eb;
-    font-size: 26px;
+.header h1 {
+    margin: 0 0 8px;
+    color: #db2777;
+    font-size: 27px;
 }
 
-.subtitle {
-    text-align: center;
+.header p {
+    margin: 0;
     color: #64748b;
+    line-height: 1.6;
 }
 
 .toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
+    margin-bottom: 16px;
+}
+
+.toolbar h2 {
+    margin: 0;
+    font-size: 20px;
 }
 
 button {
-    padding: 11px 18px;
-    background: #2563eb;
-    color: white;
     border: none;
-    border-radius: 8px;
+    background: #db2777;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #be185d;
 }
 
 button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-#errorBox {
-    display: none;
-    padding: 14px;
-    margin-bottom: 15px;
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #ef4444;
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-}
-
-#loading {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
+.table-card {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    width: 100%;
 }
 
 .table-wrapper {
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    table-layout: fixed;
+    min-width: 750px;
     border-collapse: collapse;
 }
 
 th, td {
-    border: 1px solid #e2e8f0;
-    padding: 12px 7px;
-    text-align: center;
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f1d5e5;
     font-size: 14px;
     overflow-wrap: anywhere;
-    word-break: break-word;
 }
 
 th {
-    background: #2563eb;
-    color: white;
+    background: #fce7f3;
+    color: #9d174d;
+    white-space: nowrap;
 }
 
-th:nth-child(1) { width: 8%; }
-th:nth-child(2) { width: 22%; }
-th:nth-child(3) { width: 22%; }
-th:nth-child(4) { width: 17%; }
-th:nth-child(5) { width: 31%; }
-
-tr:nth-child(even) {
-    background: #f8fafc;
+tr:hover td {
+    background: #fff7fb;
 }
 
-.status {
+.badge {
     display: inline-block;
-    padding: 5px 8px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
     font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.borrowed {
-    background: #fef3c7;
-    color: #92400e;
+.anonymous {
+    background: #f3e8ff;
+    color: #7e22ce;
 }
 
-.returned {
-    background: #dcfce7;
-    color: #166534;
+.public {
+    background: #dbeafe;
+    color: #1d4ed8;
 }
 
-.empty {
-    text-align: center;
-    padding: 25px;
+.emotion {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.error-box {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.count {
     color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.loading, .empty {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 20px;
 }
 
 @media (max-width: 600px) {
     body {
-        padding: 8px;
-    }
-
-    .container {
         padding: 12px;
     }
 
-    h1 {
-        font-size: 21px;
+    .header {
+        padding: 18px;
     }
 
-    th, td {
-        font-size: 11px;
-        padding: 8px 3px;
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+    }
+
+    .toolbar button {
+        width: 100%;
+    }
+
+    .table-card {
+        padding: 10px;
     }
 }
 </style>
@@ -164,175 +200,186 @@ tr:nth-child(even) {
 
 <div class="container">
 
-    <h1>ระบบยืมอุปกรณ์กีฬา</h1>
-    <p class="subtitle">รายการยืมและคืนอุปกรณ์กีฬา</p>
+    <div class="header">
+        <h1>💗 HugHeart</h1>
+        <p>พื้นที่รับฟังและส่งต่อกำลังใจ</p>
+        <p>ทุกความรู้สึกมีความหมาย และทุกคนมีพื้นที่ให้รับฟัง</p>
+    </div>
+
+    <div id="errorBox" class="error-box">
+        <strong>เกิดข้อผิดพลาด!</strong>
+        <div id="errorMessage"></div>
+    </div>
 
     <div class="toolbar">
-        <span id="count">กำลังโหลดข้อมูล...</span>
+        <h2>💌 เรื่องราวและกำลังใจ</h2>
         <button id="refreshBtn" onclick="loadData()">
-            ↻ โหลดข้อมูลใหม่
+            ↻ รีเฟรชข้อมูล
         </button>
     </div>
 
-    <div id="errorBox" role="alert"></div>
+    <div class="table-card">
 
-    <div id="loading">กำลังโหลดข้อมูล...</div>
+        <div class="count" id="count">
+            จำนวนเรื่องราว: 0 รายการ
+        </div>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>id</th>
-                    <th>item</th>
-                    <th>borrower</th>
-                    <th>status</th>
-                    <th>created_at</th>
-                </tr>
-            </thead>
-            <tbody id="borrowTable"></tbody>
-        </table>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ชื่อผู้ใช้งาน</th>
+                        <th>หัวข้อ</th>
+                        <th>ความรู้สึก</th>
+                        <th>การเปิดเผยตัวตน</th>
+                        <th>ข้อความกำลังใจ</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listenTable">
+                    <tr>
+                        <td colspan="5" class="loading">
+                            กำลังโหลดข้อมูล...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        HugHeart | You are not alone 💗
     </div>
 
 </div>
 
 <script>
-// 1. ตั้งค่า Supabase
 const SUPABASE_URL =
     "https://updrddnydodecndnsrfr.supabase.co";
 
 const SUPABASE_KEY =
     "sb_publishable_j7gtFXmJ3bjKzyqh-EJjYQ_56WD2hdn";
 
-// 2. ฟังก์ชันโหลดข้อมูล
+// ชื่อตาราง Listen
+const API_URL =
+    SUPABASE_URL + "/rest/v1/Listen?select=*";
+
+const tableBody = document.getElementById("listenTable");
+const errorBox = document.getElementById("errorBox");
+const errorMessage = document.getElementById("errorMessage");
+const count = document.getElementById("count");
+const refreshBtn = document.getElementById("refreshBtn");
+
+// ป้องกัน HTML injection
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// ตรวจสอบค่าการไม่เปิดเผยตัวตน
+function isAnonymous(value) {
+    return value === true ||
+           String(value).toLowerCase() === "true";
+}
+
+// แสดงข้อมูลในตาราง
+function displayData(data) {
+
+    count.textContent =
+        `จำนวนเรื่องราว: ${data.length} รายการ`;
+
+    if (data.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    ยังไม่มีเรื่องราวในระบบ
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = data.map(row => {
+
+        const anonymous = isAnonymous(row.anonymous);
+
+        return `
+            <tr>
+                <td>${escapeHTML(
+                    anonymous ? "ผู้ใช้งานไม่ระบุตัวตน" : row.username
+                )}</td>
+
+                <td>${escapeHTML(row.topic)}</td>
+
+                <td>
+                    <span class="badge emotion">
+                        ${escapeHTML(row.emotion)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="badge ${
+                        anonymous ? "anonymous" : "public"
+                    }">
+                        ${anonymous ? "ไม่เปิดเผยตัวตน" : "เปิดเผยตัวตน"}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(row.encouragement)}</td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+// โหลดข้อมูลจาก Supabase
 async function loadData() {
 
-    const table = document.getElementById("borrowTable");
-    const errorBox = document.getElementById("errorBox");
-    const loading = document.getElementById("loading");
-    const count = document.getElementById("count");
-    const button = document.getElementById("refreshBtn");
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "กำลังโหลด...";
 
     errorBox.style.display = "none";
-    errorBox.textContent = "";
-    loading.style.display = "block";
-    loading.textContent = "กำลังโหลดข้อมูล...";
-    table.innerHTML = "";
-    count.textContent = "กำลังโหลดข้อมูล...";
-    button.disabled = true;
+
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="5" class="loading">
+                กำลังโหลดข้อมูล...
+            </td>
+        </tr>
+    `;
 
     try {
 
-        // 3. เรียกข้อมูลจากตาราง borrow
-        const url =
-            `${SUPABASE_URL}/rest/v1/borrow?select=id,item,borrower,status,created_at&order=id.desc`;
-
-        const response = await fetch(url, {
+        const response = await fetch(API_URL, {
             method: "GET",
             headers: {
                 "apikey": SUPABASE_KEY,
-                "Accept": "application/json"
+                "Authorization": "Bearer " + SUPABASE_KEY,
+                "Content-Type": "application/json"
             }
         });
 
         if (!response.ok) {
-            const message = await response.text();
+            const error = await response.text();
+
             throw new Error(
-                `HTTP ${response.status}: ${message}`
+                `HTTP ${response.status}: ${error}`
             );
         }
 
         const data = await response.json();
 
-        loading.style.display = "none";
-
-        // 4. ตรวจสอบข้อมูลว่าง
-        if (!Array.isArray(data) || data.length === 0) {
-
-            count.textContent = "พบข้อมูล 0 รายการ";
-
-            table.innerHTML = `
-                <tr>
-                    <td colspan="5" class="empty">
-                        ยังไม่มีข้อมูลการยืมอุปกรณ์
-                    </td>
-                </tr>
-            `;
-
-            return;
-        }
-
-        // 5. แสดงจำนวนข้อมูล
-        count.textContent =
-            `พบข้อมูลทั้งหมด ${data.length} รายการ`;
-
-        // 6. แสดงข้อมูลในตาราง
-        data.forEach(item => {
-
-            const row = document.createElement("tr");
-
-            const values = [
-                item.id,
-                item.item,
-                item.borrower,
-                item.status,
-                item.created_at
-            ];
-
-            values.forEach((value, index) => {
-
-                const cell = document.createElement("td");
-
-                if (index === 3) {
-
-                    const badge = document.createElement("span");
-
-                    badge.className = "status";
-
-                    if (value === "คืนแล้ว") {
-                        badge.classList.add("returned");
-                    } else {
-                        badge.classList.add("borrowed");
-                    }
-
-                    badge.textContent = value ?? "-";
-                    cell.appendChild(badge);
-
-                } else if (index === 4 && value) {
-
-                    const date = new Date(value);
-
-                    cell.textContent =
-                        isNaN(date.getTime())
-                        ? value
-                        : date.toLocaleString("th-TH");
-
-                } else {
-
-                    cell.textContent = value ?? "-";
-
-                }
-
-                row.appendChild(cell);
-
-            });
-
-            table.appendChild(row);
-
-        });
+        displayData(data);
 
     } catch (error) {
 
-        // 7. แสดง Error บนหน้าจอ
-        console.error("Supabase Error:", error);
-
-        loading.style.display = "none";
-        count.textContent = "โหลดข้อมูลไม่สำเร็จ";
-
-        errorBox.style.display = "block";
-        errorBox.textContent =
-            "เกิดข้อผิดพลาด: " + error.message;
-
-        table.innerHTML = `
+        tableBody.innerHTML = `
             <tr>
                 <td colspan="5" class="empty">
                     ไม่สามารถโหลดข้อมูลได้
@@ -340,14 +387,20 @@ async function loadData() {
             </tr>
         `;
 
+        count.textContent = "โหลดข้อมูลไม่สำเร็จ";
+
+        errorBox.style.display = "block";
+        errorMessage.textContent = error.message;
+
     } finally {
 
-        button.disabled = false;
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "↻ รีเฟรชข้อมูล";
 
     }
 }
 
-// 8. โหลดข้อมูลเมื่อเปิดเว็บไซต์
+// โหลดข้อมูลเมื่อเปิดหน้าเว็บ
 loadData();
 
 </script>
